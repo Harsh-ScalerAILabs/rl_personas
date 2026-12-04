@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1620" height="1300" viewBox="0 0 1620 1300" role="img" aria-labelledby="title">
+<title id="title">03 · Module architecture</title>
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="context-stroke" stroke-width="1.4"/></marker></defs>
+<rect x="0" y="0" width="1620" height="1300" rx="14" fill="#ffffff" stroke="#dce3ec" stroke-width="2"/>
+<text fill="#172b4d" font-size="42" font-family="Helvetica, Arial, sans-serif">
+<tspan x="55" y="87.0">Five jobs, one public API</tspan>
+</text>
+<text fill="#526277" font-size="22" font-family="Helvetica, Arial, sans-serif">
+<tspan x="55" y="129.0">Responder coordinates focused modules. Episode identity protects every generation and delivery boundary.</tspan>
+</text>
+<text fill="#237b61" font-size="17" font-family="Helvetica, Arial, sans-serif">
+<tspan x="55" y="168.0">CURRENT IMPLEMENTATION  /  rl_model 0.3.0</tspan>
+</text>
+<text fill="#237b61" font-size="25" font-family="Helvetica, Arial, sans-serif">
+<tspan x="55" y="240.0">Responder  ·  on_message()   respond_later()   observe()   reset()   close()</tspan>
+</text>
+<text fill="#526277" font-size="21" font-family="Helvetica, Arial, sans-serif">
+<tspan x="55" y="277.0">One library in the environment process. These are Python components, not separate services.</tspan>
+</text>
+<rect x="55" y="330" width="285" height="205" rx="14" fill="#fff7e7" stroke="#986019" stroke-width="2"/>
+<text fill="#986019" font-size="24" font-family="Helvetica, Arial, sans-serif">
+<tspan x="77" y="374.0">Route + policy</tspan>
+</text>
+<text fill="#172b4d" font-size="20" font-family="Helvetica, Arial, sans-serif">
+<tspan x="77" y="411.0">Who replies?</tspan>
+<tspan x="77" y="437.0">Which facts apply?</tspan>
+<tspan x="77" y="463.0">Stop / script / generate</tspan>
+</text>
+<rect x="360" y="330" width="285" height="205" rx="14" fill="#edf8f3" stroke="#237b61" stroke-width="2"/>
+<text fill="#237b61" font-size="24" font-family="Helvetica, Arial, sans-serif">
+<tspan x="382" y="374.0">Build context</tspan>
+</text>
+<text fill="#172b4d" font-size="20" font-family="Helvetica, Arial, sans-serif">
+<tspan x="382" y="411.0">What can they know?</tspan>
+<tspan x="382" y="437.0">Profile + history</tspan>
+<tspan x="382" y="463.0">Visible memories</tspan>
+</text>
+<rect x="665" y="330" width="285" height="205" rx="14" fill="#f5f0fc" stroke="#7551a8" stroke-width="2"/>
+<text fill="#7551a8" font-size="24" font-family="Helvetica, Arial, sans-serif">
+<tspan x="687" y="374.0">Produce text</tspan>
+</text>
+<text fill="#172b4d" font-size="20" font-family="Helvetica, Arial, sans-serif">
+<tspan x="687" y="411.0">Where does it come from?</tspan>
+<tspan x="687" y="437.0">Script / cache / model</tspan>
+<tspan x="687" y="463.0">Retrieval on failure</tspan>
+</text>
+<rect x="970" y="330" width="285" height="205" rx="14" fill="#fff7e7" stroke="#986019" stroke-width="2"/>
+<text fill="#986019" font-size="24" font-family="Helvetica, Arial, sans-serif">
+<tspan x="992" y="374.0">Validate output</tspan>
+</text>
+<text fill="#172b4d" font-size="20" font-family="Helvetica, Arial, sans-serif">
+<tspan x="992" y="411.0">Can this reply be sent?</tspan>
+<tspan x="992" y="437.0">Check every source</tspan>
+<tspan x="992" y="463.0">Facts, secrets, style</tspan>
+</text>
+<rect x="1275" y="330" width="285" height="205" rx="14" fill="#eef5ff" stroke="#2463a8" stroke-width="2"/>
+<text fill="#2463a8" font-size="24" font-family="Helvetica, Arial, sans-serif">
+<tspan x="1297" y="374.0">Deliver reply</tspan>
+</text>
+<text fill="#172b4d" font-size="20" font-family="Helvetica, Arial, sans-serif">
+<tspan x="1297" y="411.0">When should it appear?</tspan>
+<tspan x="1297" y="437.0">Episode-aware timing</tspan>
+<tspan x="1297" y="463.0">Post + observe</tspan>
+</text>
+<polyline points="346,432 354,432" fill="none" stroke="#526277" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="651,432 659,432" fill="none" stroke="#526277" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="956,432 964,432" fill="none" stroke="#526277" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="1261,432 1269,432" fill="none" stroke="#526277" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<text fill="#526277" font-size="21" font-family="Helvetica, Arial, sans-serif">
+<tspan x="55" y="596.0">No-reply decisions stop early. Every actual reply—including scripts and cached text—passes validation.</tspan>
+</text>
+<text fill="#172b4d" font-size="27" font-family="Helvetica, Arial, sans-serif">
+<tspan x="55" y="667.0">Make state ownership explicit</tspan>
+</text>
+<rect x="55" y="695" width="470" height="270" rx="14" fill="#edf8f3" stroke="#237b61" stroke-width="2"/>
+<text fill="#237b61" font-size="24" font-family="Helvetica, Arial, sans-serif">
+<tspan x="77" y="739.0">World snapshot  ·  reusable</tspan>
+</text>
+<text fill="#172b4d" font-size="21" font-family="Helvetica, Arial, sans-serif">
+<tspan x="77" y="777.0">Seeded people, chats and messages</tspan>
+<tspan x="77" y="804.3">Derived voice, topics and base memory</tspan>
+<tspan x="77" y="831.6">Profiles built only from seed evidence</tspan>
+<tspan x="77" y="858.9"></tspan>
+<tspan x="77" y="886.2">Owner: engine.py + knowledge.py</tspan>
+<tspan x="77" y="913.5">New dataset → rebuild the snapshot</tspan>
+</text>
+<rect x="570" y="695" width="470" height="270" rx="14" fill="#fff7e7" stroke="#986019" stroke-width="2"/>
+<text fill="#986019" font-size="24" font-family="Helvetica, Arial, sans-serif">
+<tspan x="592" y="739.0">Episode state  ·  reset each task</tspan>
+</text>
+<text fill="#172b4d" font-size="21" font-family="Helvetica, Arial, sans-serif">
+<tspan x="592" y="777.0">Script + random seed + episode identity</tspan>
+<tspan x="592" y="804.3">Live memory, seen events, reply counts</tspan>
+<tspan x="592" y="831.6">Clarifications, away notices, pending jobs</tspan>
+<tspan x="592" y="858.9"></tspan>
+<tspan x="592" y="886.2">Owner: episode.py + delivery.py</tspan>
+<tspan x="592" y="913.5">New episode → discard transient state</tspan>
+</text>
+<rect x="1085" y="695" width="475" height="270" rx="14" fill="#f5f0fc" stroke="#7551a8" stroke-width="2"/>
+<text fill="#7551a8" font-size="24" font-family="Helvetica, Arial, sans-serif">
+<tspan x="1107" y="739.0">Artifacts  ·  reusable cache</tspan>
+</text>
+<text fill="#172b4d" font-size="21" font-family="Helvetica, Arial, sans-serif">
+<tspan x="1107" y="777.0">Seed-derived profiles + finished replies</tspan>
+<tspan x="1107" y="804.3">Key by full snapshot / inputs / versions</tspan>
+<tspan x="1107" y="831.6">No live episode facts in seed profiles</tspan>
+<tspan x="1107" y="858.9"></tspan>
+<tspan x="1107" y="886.2">Owner: cache.py / ReplyCache</tspan>
+<tspan x="1107" y="913.5">Memory-only or local SQLite</tspan>
+</text>
+<rect x="55" y="1010" width="1505" height="145" rx="14" fill="#eef5ff" stroke="#2463a8" stroke-width="2"/>
+<text fill="#2463a8" font-size="24" font-family="Helvetica, Arial, sans-serif">
+<tspan x="77" y="1054.0">Reset is a guarded boundary</tspan>
+</text>
+<text fill="#172b4d" font-size="22" font-family="Helvetica, Arial, sans-serif">
+<tspan x="77" y="1093.0">Replace episode state → cancel pending work → restore seed memory → accept new messages.</tspan>
+<tspan x="77" y="1121.6">Generation, typing and delivery check episode identity; old work cannot publish into the next task.</tspan>
+</text>
+<text fill="#526277" font-size="20" font-family="Helvetica, Arial, sans-serif">
+<tspan x="55" y="1218.0">66 tests cover existing behavior plus lifecycle, visibility, output validation and cache/profile isolation.</tspan>
+</text>
+<text fill="#526277" font-size="19" font-family="Helvetica, Arial, sans-serif">
+<tspan x="55" y="1254.0">The environment adapter and public API stay the same. See architecture.md for contracts and remaining limits.</tspan>
+</text>
+</svg>

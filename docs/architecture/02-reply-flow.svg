@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1620" height="1520" viewBox="0 0 1620 1520" role="img" aria-labelledby="title">
+<title id="title">02 · Current reply flow</title>
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="context-stroke" stroke-width="1.4"/></marker></defs>
+<rect x="0" y="0" width="1620" height="1520" rx="14" fill="#ffffff" stroke="#dce3ec" stroke-width="2"/>
+<text fill="#172b4d" font-size="42" font-family="Helvetica, Arial, sans-serif">
+<tspan x="55" y="87.0">One message, from input to reply</tspan>
+</text>
+<text fill="#526277" font-size="22" font-family="Helvetica, Arial, sans-serif">
+<tspan x="55" y="129.0">Follow the left column downward. Branches show silence, scripted replies and text generation.</tspan>
+</text>
+<text fill="#237b61" font-size="17" font-family="Helvetica, Arial, sans-serif">
+<tspan x="55" y="168.0">CURRENT IMPLEMENTATION  /  0.3.0 — engine.py coordinates focused modules</tspan>
+</text>
+<rect x="55" y="210" width="610" height="110" rx="14" fill="#edf8f3" stroke="#237b61" stroke-width="2"/>
+<text fill="#237b61" font-size="24" font-family="Helvetica, Arial, sans-serif">
+<tspan x="77" y="254.0">1  Observe the message</tspan>
+</text>
+<text fill="#172b4d" font-size="22" font-family="Helvetica, Arial, sans-serif">
+<tspan x="77" y="293.0">Record history; process each event ID once.</tspan>
+</text>
+<rect x="55" y="370" width="610" height="160" rx="14" fill="#edf8f3" stroke="#237b61" stroke-width="2"/>
+<text fill="#237b61" font-size="24" font-family="Helvetica, Arial, sans-serif">
+<tspan x="77" y="414.0">2  Pick who should answer</tspan>
+</text>
+<text fill="#172b4d" font-size="20" font-family="Helvetica, Arial, sans-serif">
+<tspan x="77" y="451.0">DM → mentions → thread author → relevant person</tspan>
+<tspan x="77" y="477.0">Group chats have a fallback; channel chatter may not.</tspan>
+<tspan x="77" y="503.0">Apply membership, silence and agent exclusions.</tspan>
+</text>
+<rect x="55" y="580" width="610" height="145" rx="14" fill="#fff7e7" stroke="#986019" stroke-width="2"/>
+<text fill="#986019" font-size="24" font-family="Helvetica, Arial, sans-serif">
+<tspan x="77" y="624.0">3  Apply task rules</tspan>
+</text>
+<text fill="#172b4d" font-size="21" font-family="Helvetica, Arial, sans-serif">
+<tspan x="77" y="662.0">Reply limit / already away? Stop this reply.</tspan>
+<tspan x="77" y="689.3">Away or first clarification? Return scripted text.</tspan>
+</text>
+<rect x="55" y="775" width="610" height="165" rx="14" fill="#edf8f3" stroke="#237b61" stroke-width="2"/>
+<text fill="#237b61" font-size="24" font-family="Helvetica, Arial, sans-serif">
+<tspan x="77" y="819.0">4  Gather context</tspan>
+</text>
+<text fill="#172b4d" font-size="21" font-family="Helvetica, Arial, sans-serif">
+<tspan x="77" y="857.0">History + persona profile + relevant visible memories</tspan>
+<tspan x="77" y="884.3">Asked-for facts + pending clarification facts</tspan>
+<tspan x="77" y="911.6">Optional profile learning happens here.</tspan>
+</text>
+<rect x="55" y="975" width="610" height="130" rx="14" fill="#edf8f3" stroke="#237b61" stroke-width="2"/>
+<text fill="#237b61" font-size="24" font-family="Helvetica, Arial, sans-serif">
+<tspan x="77" y="1019.0">5  Choose the response text</tspan>
+</text>
+<text fill="#172b4d" font-size="21" font-family="Helvetica, Arial, sans-serif">
+<tspan x="77" y="1057.0">Check the cache, then use the model or retrieval.</tspan>
+<tspan x="77" y="1084.3">See the three paths on the right.</tspan>
+</text>
+<rect x="55" y="1260" width="1505" height="170" rx="14" fill="#eef5ff" stroke="#2463a8" stroke-width="2"/>
+<text fill="#2463a8" font-size="24" font-family="Helvetica, Arial, sans-serif">
+<tspan x="77" y="1304.0">6  Return / schedule → post → observe</tspan>
+</text>
+<text fill="#172b4d" font-size="22" font-family="Helvetica, Arial, sans-serif">
+<tspan x="77" y="1343.0">Reply carries: persona, conversation, thread, text, delay, original message and source.</tspan>
+<tspan x="77" y="1371.6">respond_later() handles timing; your post(reply) callback writes to the chat app.</tspan>
+<tspan x="77" y="1400.2">Return the stored Message from post(), or call observe() yourself, to teach the responder its own reply.</tspan>
+</text>
+<polyline points="360,328 360,362" fill="none" stroke="#526277" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="360,538 360,572" fill="none" stroke="#526277" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="360,733 360,767" fill="none" stroke="#526277" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="360,948 360,967" fill="none" stroke="#526277" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="845" y="370" width="650" height="145" rx="14" fill="#f4f6f9" stroke="#526277" stroke-width="2"/>
+<text fill="#526277" font-size="24" font-family="Helvetica, Arial, sans-serif">
+<tspan x="867" y="414.0">No reply is a valid result</tspan>
+</text>
+<text fill="#172b4d" font-size="21" font-family="Helvetica, Arial, sans-serif">
+<tspan x="867" y="452.0">Non-agent authors are observed but ignored by default.</tspan>
+<tspan x="867" y="479.3">No routing target? Return an empty list.</tspan>
+</text>
+<polyline points="673,440 837,440" fill="none" stroke="#526277" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="845" y="580" width="650" height="145" rx="14" fill="#fff7e7" stroke="#986019" stroke-width="2"/>
+<text fill="#986019" font-size="24" font-family="Helvetica, Arial, sans-serif">
+<tspan x="867" y="624.0">Scripted reply  ·  source=&quot;script&quot;</tspan>
+</text>
+<text fill="#172b4d" font-size="21" font-family="Helvetica, Arial, sans-serif">
+<tspan x="867" y="662.0">Out-of-office notice or clarification question.</tspan>
+<tspan x="867" y="689.3">Validate secrets while preserving scripted wording.</tspan>
+</text>
+<polyline points="673,650 837,650" fill="none" stroke="#986019" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="1503,650 1585,650 1585,1195 1380,1195 1380,1252" fill="none" stroke="#986019" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<text fill="#986019" font-size="18" font-family="Helvetica, Arial, sans-serif">
+<tspan x="1250" y="1178.0">Validated script</tspan>
+</text>
+<rect x="845" y="775" width="650" height="330" rx="14" fill="#f5f0fc" stroke="#7551a8" stroke-width="2"/>
+<text fill="#7551a8" font-size="24" font-family="Helvetica, Arial, sans-serif">
+<tspan x="867" y="819.0">Three text paths, in order</tspan>
+</text>
+<text fill="#172b4d" font-size="21" font-family="Helvetica, Arial, sans-serif">
+<tspan x="867" y="857.0">A  Cache hit → validate saved text again</tspan>
+<tspan x="867" y="884.3">     source=&quot;cache&quot;; preserve existing wording.</tspan>
+<tspan x="867" y="911.6"></tspan>
+<tspan x="867" y="938.9">B  Cache miss + model works → finish → cache text</tspan>
+<tspan x="867" y="966.2">     source=&quot;model&quot;</tspan>
+<tspan x="867" y="993.5"></tspan>
+<tspan x="867" y="1020.8">C  No model / error / blank → retrieve → finish</tspan>
+<tspan x="867" y="1048.1">     source=&quot;retrieval&quot;; this text is not cached.</tspan>
+</text>
+<polyline points="673,1040 760,1040 760,940 837,940" fill="none" stroke="#7551a8" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="1170,1113 1170,1252" fill="none" stroke="#7551a8" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<text fill="#526277" font-size="19" font-family="Helvetica, Arial, sans-serif">
+<tspan x="55" y="1159.0">All paths validate facts and configured secrets.</tspan>
+<tspan x="55" y="1183.7">Model/retrieval paths also clean the voice.</tspan>
+</text>
+<text fill="#526277" font-size="19" font-family="Helvetica, Arial, sans-serif">
+<tspan x="55" y="1479.0">Reset cancels pending work; generation, typing and posting check the captured episode before publishing.</tspan>
+</text>
+</svg>

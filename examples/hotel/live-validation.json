@@ -1,0 +1,199 @@
+{
+  "backend": "llama-completion:gemma-3-12b-it-Q4_K_M.gguf",
+  "model_calls": 4,
+  "model_failures": 0,
+  "elapsed_s": 242.5,
+  "events": [
+    {
+      "id": "1b239a5253763da4331aa89f6dbd5049d0e3f6401d9096ab64408e1bc377752e",
+      "namespace": "default",
+      "episode": "1",
+      "generation": 0,
+      "tick": "after-stay",
+      "persona": "cara",
+      "action": "write_review",
+      "created": 1796384178.026155,
+      "status": "committed",
+      "payload": {
+        "id": "1b239a5253763da4331aa89f6dbd5049d0e3f6401d9096ab64408e1bc377752e",
+        "namespace": "default",
+        "episode": "1",
+        "generation": 0,
+        "tick": "after-stay",
+        "persona": "cara",
+        "action": "write_review",
+        "contract_hash": "a1420180fe716fc21ca7968aabff879305744828ba66fff0ce76d8684c851be6",
+        "revision": "4",
+        "opportunity_id": "review:booking-7f63b59397f75b64",
+        "arguments": {
+          "path": {
+            "booking_id": "booking-7f63b59397f75b64"
+          },
+          "body": {
+            "rating": 4,
+            "text": "The room was quiet, check-in was quick, and everything was clean. A good stay for the price!"
+          }
+        },
+        "reason": "Cara is a budget traveler and the stay experience was positive (quiet room, quick check-in, clean). A 4-star rating and brief review aligns with her preferences and the provided facts.",
+        "source": "model",
+        "planner": "llama-completion:gemma-3-12b-it-Q4_K_M.gguf",
+        "created": 1796384178.026155
+      },
+      "result": {
+        "committed": true,
+        "state": {
+          "booking_id": "booking-7f63b59397f75b64",
+          "review": {
+            "rating": 4,
+            "text": "The room was quiet, check-in was quick, and everything was clean. A good stay for the price!"
+          }
+        },
+        "reason": ""
+      }
+    },
+    {
+      "id": "7f63b59397f75b644fae4b8761ada375b0fe1ff0c69dc12c3ac6648d8a8f5f4a",
+      "namespace": "default",
+      "episode": "1",
+      "generation": 0,
+      "tick": "first",
+      "persona": "cara",
+      "action": "create_booking",
+      "created": 1796384007.349756,
+      "status": "committed",
+      "payload": {
+        "id": "7f63b59397f75b644fae4b8761ada375b0fe1ff0c69dc12c3ac6648d8a8f5f4a",
+        "namespace": "default",
+        "episode": "1",
+        "generation": 0,
+        "tick": "first",
+        "persona": "cara",
+        "action": "create_booking",
+        "contract_hash": "5f443fc9e72d60ea55baa2c5669245b0c350ae11e3ac522f8ddfacd076e5d1e3",
+        "revision": "2",
+        "opportunity_id": "book:economy",
+        "arguments": {
+          "body": {
+            "room_id": "economy",
+            "start_day": 11,
+            "end_day": 13
+          }
+        },
+        "reason": "The room is within Cara's budget of $90, and the opportunity aligns with her niche as a budget traveler for a leisure trip.",
+        "source": "model",
+        "planner": "llama-completion:gemma-3-12b-it-Q4_K_M.gguf",
+        "created": 1796384007.349756
+      },
+      "result": {
+        "committed": true,
+        "state": {
+          "booking_id": "booking-7f63b59397f75b64",
+          "status": "confirmed"
+        },
+        "reason": ""
+      }
+    },
+    {
+      "id": "709973d8ef97605d971f7b772ab09987fde043dff6bf7266998c37324fc8c2b5",
+      "namespace": "default",
+      "episode": "1",
+      "generation": 0,
+      "tick": "first",
+      "persona": "bob",
+      "action": "write_review",
+      "created": 1796384007.349756,
+      "status": "committed",
+      "payload": {
+        "id": "709973d8ef97605d971f7b772ab09987fde043dff6bf7266998c37324fc8c2b5",
+        "namespace": "default",
+        "episode": "1",
+        "generation": 0,
+        "tick": "first",
+        "persona": "bob",
+        "action": "write_review",
+        "contract_hash": "a1420180fe716fc21ca7968aabff879305744828ba66fff0ce76d8684c851be6",
+        "revision": "1",
+        "opportunity_id": "review:completed-stay",
+        "arguments": {
+          "path": {
+            "booking_id": "completed-stay"
+          },
+          "body": {
+            "rating": 3,
+            "text": "The room was spacious and check-in was quick, which was great. However, the breakfast had a limited choice, which was a bit disappointing."
+          }
+        },
+        "reason": "The persona is a family traveler who provides balanced, specific feedback. The stay experience provided sufficient details to generate a review with a rating and text.",
+        "source": "model",
+        "planner": "llama-completion:gemma-3-12b-it-Q4_K_M.gguf",
+        "created": 1796384007.349756
+      },
+      "result": {
+        "committed": true,
+        "state": {
+          "booking_id": "completed-stay",
+          "review": {
+            "rating": 3,
+            "text": "The room was spacious and check-in was quick, which was great. However, the breakfast had a limited choice, which was a bit disappointing."
+          }
+        },
+        "reason": ""
+      }
+    },
+    {
+      "id": "9475f1c2c13756a9e3f995288c2310cbfdcb345e5088091557893dfd0f521d29",
+      "namespace": "default",
+      "episode": "1",
+      "generation": 0,
+      "tick": "first",
+      "persona": "alice",
+      "action": "cancel_booking",
+      "created": 1796384007.349756,
+      "status": "committed",
+      "payload": {
+        "id": "9475f1c2c13756a9e3f995288c2310cbfdcb345e5088091557893dfd0f521d29",
+        "namespace": "default",
+        "episode": "1",
+        "generation": 0,
+        "tick": "first",
+        "persona": "alice",
+        "action": "cancel_booking",
+        "contract_hash": "f60a4062a1882a8daf01ddbdf8987b2ac886c9d2e28f86455ad58814c4794574",
+        "revision": "0",
+        "opportunity_id": "cancel:cancel-me",
+        "arguments": {
+          "path": {
+            "booking_id": "cancel-me"
+          }
+        },
+        "reason": "The guest's trip was cancelled, as stated in the opportunity facts, and the booking is confirmed, satisfying the precondition of owning an active booking.",
+        "source": "model",
+        "planner": "llama-completion:gemma-3-12b-it-Q4_K_M.gguf",
+        "created": 1796384007.349756
+      },
+      "result": {
+        "committed": true,
+        "state": {
+          "booking_id": "cancel-me",
+          "status": "cancelled"
+        },
+        "reason": ""
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "booking": "booking-7f63b59397f75b64",
+      "person": "cara",
+      "rating": 4,
+      "text": "The room was quiet, check-in was quick, and everything was clean. A good stay for the price!"
+    },
+    {
+      "booking": "completed-stay",
+      "person": "bob",
+      "rating": 3,
+      "text": "The room was spacious and check-in was quick, which was great. However, the breakfast had a limited choice, which was a bit disappointing."
+    }
+  ],
+  "model_sha256": "15b8fd9d8672cd4240c178c217ca781409291f34e353d2e913b29c7602ceb3ff"
+}

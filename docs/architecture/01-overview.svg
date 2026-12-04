@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1620" height="1180" viewBox="0 0 1620 1180" role="img" aria-labelledby="title">
+<title id="title">01 · System overview</title>
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="context-stroke" stroke-width="1.4"/></marker></defs>
+<rect x="0" y="0" width="1620" height="1180" rx="14" fill="#ffffff" stroke="#dce3ec" stroke-width="2"/>
+<text fill="#172b4d" font-size="42" font-family="Helvetica, Arial, sans-serif">
+<tspan x="55" y="87.0">Dynamic RL: teammates that answer back</tspan>
+</text>
+<text fill="#526277" font-size="22" font-family="Helvetica, Arial, sans-serif">
+<tspan x="55" y="129.0">Read this first. The agent acts in your chat app; rl_model supplies the other people.</tspan>
+</text>
+<text fill="#237b61" font-size="17" font-family="Helvetica, Arial, sans-serif">
+<tspan x="55" y="168.0">CURRENT IMPLEMENTATION  /  rl_model 0.3.0</tspan>
+</text>
+<text fill="#172b4d" font-size="25" font-family="Helvetica, Arial, sans-serif">
+<tspan x="55" y="235.0">01  The conversation loop</tspan>
+</text>
+<rect x="55" y="265" width="320" height="200" rx="14" fill="#eef5ff" stroke="#2463a8" stroke-width="2"/>
+<text fill="#2463a8" font-size="24" font-family="Helvetica, Arial, sans-serif">
+<tspan x="77" y="309.0">RL agent</tspan>
+</text>
+<text fill="#172b4d" font-size="21" font-family="Helvetica, Arial, sans-serif">
+<tspan x="77" y="347.0">Sends a message.</tspan>
+<tspan x="77" y="374.3">Reads the reply.</tspan>
+<tspan x="77" y="401.6">Chooses its next action.</tspan>
+</text>
+<rect x="450" y="265" width="320" height="200" rx="14" fill="#eef5ff" stroke="#2463a8" stroke-width="2"/>
+<text fill="#2463a8" font-size="24" font-family="Helvetica, Arial, sans-serif">
+<tspan x="472" y="309.0">Your chat environment</tspan>
+</text>
+<text fill="#172b4d" font-size="21" font-family="Helvetica, Arial, sans-serif">
+<tspan x="472" y="347.0">Saves the message.</tspan>
+<tspan x="472" y="374.3">Calls Responder with</tspan>
+<tspan x="472" y="401.6">a normalized Message.</tspan>
+</text>
+<rect x="845" y="265" width="320" height="200" rx="14" fill="#edf8f3" stroke="#237b61" stroke-width="2"/>
+<text fill="#237b61" font-size="24" font-family="Helvetica, Arial, sans-serif">
+<tspan x="867" y="309.0">rl_model · Responder</tspan>
+</text>
+<text fill="#172b4d" font-size="21" font-family="Helvetica, Arial, sans-serif">
+<tspan x="867" y="347.0">Chooses who answers,</tspan>
+<tspan x="867" y="374.3">what they say, and</tspan>
+<tspan x="867" y="401.6">how long they wait.</tspan>
+</text>
+<rect x="1240" y="265" width="320" height="200" rx="14" fill="#eef5ff" stroke="#2463a8" stroke-width="2"/>
+<text fill="#2463a8" font-size="24" font-family="Helvetica, Arial, sans-serif">
+<tspan x="1262" y="309.0">Reply appears in chat</tspan>
+</text>
+<text fill="#172b4d" font-size="21" font-family="Helvetica, Arial, sans-serif">
+<tspan x="1262" y="347.0">Responder schedules it.*</tspan>
+<tspan x="1262" y="374.3">Your post callback</tspan>
+<tspan x="1262" y="401.6">saves the reply.</tspan>
+</text>
+<polyline points="383,365 442,365" fill="none" stroke="#526277" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="778,365 837,365" fill="none" stroke="#526277" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="1173,365 1232,365" fill="none" stroke="#526277" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="1400,473 1400,520 215,520 215,473" fill="none" stroke="#2463a8" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<text fill="#2463a8" font-size="20" font-family="Helvetica, Arial, sans-serif">
+<tspan x="600" y="506.0">Agent reads it and continues</tspan>
+</text>
+<text fill="#172b4d" font-size="25" font-family="Helvetica, Arial, sans-serif">
+<tspan x="55" y="610.0">02  What shapes the reply</tspan>
+</text>
+<rect x="55" y="640" width="470" height="265" rx="14" fill="#edf8f3" stroke="#237b61" stroke-width="2"/>
+<text fill="#237b61" font-size="24" font-family="Helvetica, Arial, sans-serif">
+<tspan x="77" y="684.0">Seeded world → teammates</tspan>
+</text>
+<text fill="#172b4d" font-size="21" font-family="Helvetica, Arial, sans-serif">
+<tspan x="77" y="722.0">People + conversations + old messages</tspan>
+<tspan x="77" y="749.3"></tspan>
+<tspan x="77" y="776.6">Voice, topics and response pace</tspan>
+<tspan x="77" y="803.9">Memory filtered by visibility</tspan>
+<tspan x="77" y="831.2">Profiles from data or a local model</tspan>
+</text>
+<rect x="570" y="640" width="470" height="265" rx="14" fill="#fff7e7" stroke="#986019" stroke-width="2"/>
+<text fill="#986019" font-size="24" font-family="Helvetica, Arial, sans-serif">
+<tspan x="592" y="684.0">Task script → behavior</tspan>
+</text>
+<text fill="#172b4d" font-size="21" font-family="Helvetica, Arial, sans-serif">
+<tspan x="592" y="722.0">Facts, secrets and role instructions</tspan>
+<tspan x="592" y="749.3"></tspan>
+<tspan x="592" y="776.6">Who stays silent or is away</tspan>
+<tspan x="592" y="803.9">Clarification before the answer</tspan>
+<tspan x="592" y="831.2">Reply limits, threads and delays</tspan>
+</text>
+<rect x="1085" y="640" width="475" height="265" rx="14" fill="#f5f0fc" stroke="#7551a8" stroke-width="2"/>
+<text fill="#7551a8" font-size="24" font-family="Helvetica, Arial, sans-serif">
+<tspan x="1107" y="684.0">Optional local model + cache</tspan>
+</text>
+<text fill="#172b4d" font-size="21" font-family="Helvetica, Arial, sans-serif">
+<tspan x="1107" y="722.0">Model writes profiles and replies.</tspan>
+<tspan x="1107" y="749.3">No model? Retrieve a past answer.</tspan>
+<tspan x="1107" y="776.6"></tspan>
+<tspan x="1107" y="803.9">SQLite caches model replies/profiles.</tspan>
+<tspan x="1107" y="831.2">The cache is separate from app data.</tspan>
+</text>
+<text fill="#172b4d" font-size="22" font-family="Helvetica, Arial, sans-serif">
+<tspan x="55" y="975.0">Setup is lazy: copy World on first use → build voice + memory → fingerprint the complete seed.</tspan>
+</text>
+<text fill="#526277" font-size="21" font-family="Helvetica, Arial, sans-serif">
+<tspan x="55" y="1014.0">Seed-only profiles are loaded or learned on first reply; learn() can prepare them ahead of time.</tspan>
+</text>
+<text fill="#526277" font-size="19" font-family="Helvetica, Arial, sans-serif">
+<tspan x="55" y="1074.0">* respond_later() schedules delivery. on_message() returns Reply objects for your environment to post.</tspan>
+</text>
+<text fill="#526277" font-size="19" font-family="Helvetica, Arial, sans-serif">
+<tspan x="55" y="1109.0">The RL trainer, task grader and reward calculation live outside this package.</tspan>
+</text>
+</svg>
