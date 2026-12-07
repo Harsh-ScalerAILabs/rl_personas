@@ -1,4 +1,4 @@
-"""A Slack-like environment wired to rl_model, end to end. Run it: `uv run python examples/slack_demo.py`.
+"""A Slack-like environment wired to rl_personas, end to end. Run it: `uv run python examples/slack_demo.py`.
 
 It builds a small Slack schema in SQLite, seeds people and history, then plays the agent: sending DMs, channel
 questions and @mentions, and printing who answers, what they say, where the text came from and when it would post.
@@ -12,7 +12,7 @@ import argparse
 import sqlite3
 import time
 
-from rl_model import Conversation, Message, Person, Reply, Responder, Script, World
+from rl_personas import Conversation, Message, Person, Reply, Responder, Script, World
 
 SCHEMA = """
 CREATE TABLE user (id TEXT PRIMARY KEY, real_name TEXT, display_name TEXT, title TEXT, team TEXT, is_bot INT);

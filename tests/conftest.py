@@ -4,8 +4,8 @@ from typing import Any
 
 import pytest
 
-from rl_model import Conversation, Lexical, Message, Person, Responder, Script, World
-from rl_model.prompt import ChatMessages
+from rl_personas import Conversation, Lexical, Message, Person, Responder, Script, World
+from rl_personas.prompt import ChatMessages
 
 AGENT = "U0"
 

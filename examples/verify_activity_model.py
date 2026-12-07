@@ -19,9 +19,9 @@ from pathlib import Path
 from typing import Any
 
 from examples.hotel_activity import HotelAdapter
-from rl_model import ActivityEngine, ActivityStore, Behavior, ModelPlanner, OpenAICompatibleBackend, sync
-from rl_model.backends import Backend, BackendError
-from rl_model.prompt import ChatMessages
+from rl_personas import ActivityEngine, ActivityStore, Behavior, ModelPlanner, OpenAICompatibleBackend, sync
+from rl_personas.backends import Backend, BackendError
+from rl_personas.prompt import ChatMessages
 
 
 class GemmaCliBackend:
@@ -52,7 +52,7 @@ class GemmaCliBackend:
             raise BackendError("llama-completion is not installed")
         prompt = "<start_of_turn>user\n" + "\n\n".join(m["content"] for m in messages)
         prompt += "<end_of_turn>\n<start_of_turn>model\n"
-        with tempfile.TemporaryDirectory(prefix="rl-model-inference-") as directory:
+        with tempfile.TemporaryDirectory(prefix="rl-personas-inference-") as directory:
             file = Path(directory) / "prompt.txt"
             file.write_text(prompt)
             command = [

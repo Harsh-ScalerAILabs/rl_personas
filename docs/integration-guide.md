@@ -1,11 +1,11 @@
-# Integrating rl_model 0.5.0
+# Integrating rl_personas 0.6.0
 
 For the generalized `RL_BEHAVIOR.md` activity engine, capability synchronization,
 Python/HTTP adapters, scheduling and recovery, start with [activity-guide.md](activity-guide.md).
 The responsibilities and regression gates below also apply to activity adapters.
 
 The wheel includes this guide, `BEHAVIORAL_CONTRACT.md`, and executable checks in
-`rl_model.conformance`. Importing the package does not register handlers in your app.
+`rl_personas.conformance`. Importing the package does not register handlers in your app.
 An adapter owns its database and must connect the primitives below to its real events.
 
 ## Map domain responsibilities first
@@ -71,7 +71,7 @@ through the policy (for example select a reproducible seed), rather than mocking
 action function under test.
 
 ```python
-from rl_model.conformance import (
+from rl_personas.conformance import (
     check_action_replays, check_invalidated_delivery, check_clock_rollback,
     check_rejected_action, check_superseded_delivery,
 )

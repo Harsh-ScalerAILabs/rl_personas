@@ -1,8 +1,8 @@
-"""rl_model: offline simulated people for chat-style RL environments.
+"""rl_personas: offline simulated people for chat-style RL environments.
 
-from rl_model import Responder, World, Person, Conversation, Message, Script
+from rl_personas import Responder, World, Person, Conversation, Message, Script
 
-responder = Responder(load_world, agent_ids={"U_AGENT"}, cache="data/rl_model.db")
+responder = Responder(load_world, agent_ids={"U_AGENT"}, cache="data/rl_personas.db")
 for reply in responder.on_message(new_message):
     ...  # post reply.text as reply.persona_id after reply.delay_s
 """
@@ -76,4 +76,4 @@ __all__ = [
     "choose_outcome",
 ]
 
-__version__ = "0.5.0"
+__version__ = "0.6.0"

@@ -1,6 +1,6 @@
 # Persona-driven activity for any RL environment
 
-`rl_model` 0.5 adds a domain-independent activity engine alongside the existing
+`rl_personas` 0.5 adds a domain-independent activity engine alongside the existing
 chat `Responder`. A hotel, marketplace, support app, project tracker or other
 environment supplies its own `RL_BEHAVIOR.md` and an adapter. The engine uses a
 local language model to assess persona fit and generate allowed content, then
@@ -184,7 +184,7 @@ It is not a search over arbitrary website affordances: coverage depends on the
 opportunities your adapter exposes. Include every supported workflow you want active.
 
 ```python
-from rl_model import ActivityEngine, ActivityStore, Behavior, ModelPlanner, OllamaBackend
+from rl_personas import ActivityEngine, ActivityStore, Behavior, ModelPlanner, OllamaBackend
 
 store = ActivityStore("data/rl_activity.db")
 engine = ActivityEngine(
@@ -253,7 +253,7 @@ not model-generated arguments.
 
 ## Validation gates
 
-Use `rl_model.conformance.check_activity_execution(adapter, event, assert_persisted)`
+Use `rl_personas.conformance.check_activity_execution(adapter, event, assert_persisted)`
 against fresh isolated fixtures. It checks commit, replay, stale revision, stale
 generation and nonexistent operations. `assert_persisted` must query real records.
 The hotel example runs these checks before advertising bindings.

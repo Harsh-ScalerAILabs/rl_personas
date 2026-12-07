@@ -4,7 +4,7 @@ from typing import Any
 
 from conftest import make, msg
 
-from rl_model import World
+from rl_personas import World
 
 
 def responders(world: World, text: str, conv: str, script: dict[str, Any] | None = None, **kw: Any) -> list[str]:

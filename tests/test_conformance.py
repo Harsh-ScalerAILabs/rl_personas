@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from rl_model.conformance import (
+from rl_personas.conformance import (
     ActionObservation,
     ConversationResult,
     ConversationTurn,
@@ -95,8 +95,8 @@ def test_conversation_gate_returns_evidence_for_review() -> None:
 
 @pytest.mark.parametrize("fault", ["empty", "flood", "disclosure", "retry"])
 def test_activity_contract_detects_empty_jobs_spam_and_disclosure(fault: str) -> None:
-    from rl_model import OutreachBudget
-    from rl_model.conformance import ActivityObservation, check_activity
+    from rl_personas import OutreachBudget
+    from rl_personas.conformance import ActivityObservation, check_activity
 
     class BadActivity:
         def __init__(self) -> None:

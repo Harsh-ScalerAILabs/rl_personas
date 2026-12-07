@@ -1,4 +1,4 @@
-"""python -m rl_model.activity_cli: init, sync, check, watch, run, inspect, refine."""
+"""python -m rl_personas.activity_cli: init, sync, check, watch, run, inspect, refine."""
 
 from __future__ import annotations
 

@@ -10,13 +10,13 @@ from typing import Any
 import pytest
 
 from examples.hotel_activity import OPENAPI, DemoPlanner, HotelAdapter
-from rl_model.action_schema import ContractError, check_schema, validate
-from rl_model.activity import ActivityEngine, Decision, ModelPlanner
-from rl_model.activity_cli import refine
-from rl_model.activity_store import ActivityStore
-from rl_model.backends import OllamaBackend, OpenAICompatibleBackend
-from rl_model.capabilities import Behavior, Binding, discover, sync
-from rl_model.prompt import ChatMessages
+from rl_personas.action_schema import ContractError, check_schema, validate
+from rl_personas.activity import ActivityEngine, Decision, ModelPlanner
+from rl_personas.activity_cli import refine
+from rl_personas.activity_store import ActivityStore
+from rl_personas.backends import OllamaBackend, OpenAICompatibleBackend
+from rl_personas.capabilities import Behavior, Binding, discover, sync
+from rl_personas.prompt import ChatMessages
 
 MANIFEST = Path(__file__).parents[1] / "examples" / "hotel" / "RL_BEHAVIOR.md"
 
@@ -409,7 +409,7 @@ def test_unsupported_ref_does_not_hide_other_apis() -> None:
 def test_local_backend_ignores_proxies_and_rejects_redirects(monkeypatch: pytest.MonkeyPatch) -> None:
     import urllib.request
 
-    from rl_model.local_transport import NoRedirect, opener
+    from rl_personas.local_transport import NoRedirect, opener
 
     monkeypatch.setenv("http_proxy", "http://proxy.example:1234")
     client: Any = opener()
@@ -422,7 +422,7 @@ def test_local_backend_ignores_proxies_and_rejects_redirects(monkeypatch: pytest
 
 
 def test_native_backends_pass_actual_decision_schema(monkeypatch: pytest.MonkeyPatch) -> None:
-    from rl_model import LlamaCppBackend, backends
+    from rl_personas import LlamaCppBackend, backends
 
     captured = []
 

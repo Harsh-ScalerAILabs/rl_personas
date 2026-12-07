@@ -1,6 +1,6 @@
 # Behavioral contract for RL environment integrations
 
-Last updated: 2026-12-04. Derived from observed failures while integrating `rl_model`
+Last updated: 2026-12-04. Derived from observed failures while integrating `rl_personas`
 with `rl_care`. These requirements apply to every new adapter using this library;
 Care is the reference implementation, not a restriction to the care domain.
 
@@ -118,7 +118,7 @@ original message content.
 4. **Live model:** run a multi-turn conversation against the configured model using
    isolated storage. Inspect actual outputs, qualification strength and latency;
    prove no fallback was used. Repeat only after changes relevant to generation.
-5. **Regression ownership:** put generic fixes and tests in `rl_model`; keep domain
+5. **Regression ownership:** put generic fixes and tests in `rl_personas`; keep domain
    facts, mutations and adapter tests in the environment. Record unsupported events
    explicitly. Update the vendored wheel and lockfile, then verify the installed copy.
 
@@ -139,14 +139,14 @@ adapters must pass these gates before being described as compliant.
 
 ## Executable package support (0.4.0)
 
-The installed `rl_model.conformance` module provides reusable action, activity and conversation
+The installed `rl_personas.conformance` module provides reusable action, activity and conversation
 checks; `INTEGRATION_GUIDE.md` in the same package explains the hooks. Care exercises
 the action checks in `backend/tests/test_rl_model_contract.py` and the live conversation
 check in `backend/tests/test_job_applicants.py`. The tests drive real service mutations,
 wait for after-commit work, and read committed records. Core negative-control tests
 intentionally violate the contracts to verify that the checks reject broken adapters.
 
-General safeguards now live in `rl_model.guards` and are consumed by Care. Calendar
+General safeguards now live in `rl_personas.guards` and are consumed by Care. Calendar
 recurrence, profile fields, ownership queries, job selection, status transitions and
 atomic writes remain domain responsibilities. Shared prompt instructions discourage
 unsupported claims; domain-specific content tests and live inference remain required.
