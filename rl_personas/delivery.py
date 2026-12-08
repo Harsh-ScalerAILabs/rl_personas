@@ -9,13 +9,13 @@ from concurrent.futures import Future, ThreadPoolExecutor
 
 from .types import Reply
 
-log = logging.getLogger("rl_model")
+log = logging.getLogger("rl_personas")
 
 
 class Delivery:
     def __init__(self) -> None:
         self._lock = threading.RLock()
-        self._pool = ThreadPoolExecutor(max_workers=4, thread_name_prefix="rl_model")
+        self._pool = ThreadPoolExecutor(max_workers=4, thread_name_prefix="rl_personas")
         self._futures: set[Future[list[Reply]]] = set()
         self._timers: set[threading.Timer] = set()
         self._closed = False
@@ -42,7 +42,7 @@ class Delivery:
             try:
                 callback()
             except Exception:
-                log.exception("rl_model: delivery callback failed")
+                log.exception("rl_personas: delivery callback failed")
 
         with self._lock:
             if self._closed:

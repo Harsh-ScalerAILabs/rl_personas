@@ -9,8 +9,8 @@ from typing import Any
 import pytest
 from conftest import AGENT, FakeBackend, make, msg
 
-from rl_model import Conversation, Message, OllamaBackend, Person, Reply, Script, World, choose_outcome
-from rl_model.backends import BackendError
+from rl_personas import Conversation, Message, OllamaBackend, Person, Reply, Script, World, choose_outcome
+from rl_personas.backends import BackendError
 
 
 def test_model_reply_is_restyled_to_the_persona(world: World) -> None:

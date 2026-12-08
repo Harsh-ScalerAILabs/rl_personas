@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from rl_model import World, analyse
+from rl_personas import World, analyse
 
 
 def test_voice_is_learned_from_history(world: World) -> None:

@@ -1,5 +1,7 @@
 # Activity engine validation — 2026-12-04
 
+> Recorded for 0.5.0, when the package was named `rl_model`; commands below use that name.
+
 Version: **0.5.0**. Tests exercised isolated storage, not a live user's environment.
 
 ## Automated checks

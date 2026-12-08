@@ -14,7 +14,7 @@ from .similarity import Similarity
 from .text import stable_unit
 from .types import Source
 
-log = logging.getLogger("rl_model")
+log = logging.getLogger("rl_personas")
 CACHE_VERSION = 3
 
 
@@ -60,7 +60,7 @@ def generate(
                 raise BackendError("model returned no usable reply")
             return GeneratedText(finish(raw, persona, plan.role, plan.asked), "model", key)
         except BackendError as error:
-            log.warning("rl_model: %s failed (%s); replying from past messages", backend.name, error)
+            log.warning("rl_personas: %s failed (%s); replying from past messages", backend.name, error)
     raw = retrieve(
         persona,
         message.text,

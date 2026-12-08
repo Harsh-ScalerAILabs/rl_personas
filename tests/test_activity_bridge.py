@@ -10,9 +10,9 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any, cast
 
-from rl_model.activity import ActionResult, ActivityEngine, Decision, Opportunity, Snapshot
-from rl_model.activity_http import HttpEnvironmentAdapter
-from rl_model.capabilities import Behavior, Binding, Capability, discover, sync
+from rl_personas.activity import ActionResult, ActivityEngine, Decision, Opportunity, Snapshot
+from rl_personas.activity_http import HttpEnvironmentAdapter
+from rl_personas.capabilities import Behavior, Binding, Capability, discover, sync
 
 API: dict[str, Any] = {
     "openapi": "3.1.0",

@@ -1,6 +1,6 @@
 [project]
-name = "rl-model"
-version = "0.5.0"
+name = "rl-personas"
+version = "0.6.0"
 description = "Offline simulated people and verified persona-driven activity for RL environments."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -8,7 +8,7 @@ requires-python = ">=3.12"
 dependencies = []
 
 [project.scripts]
-rl-activity = "rl_model.activity_cli:main"
+rl-activity = "rl_personas.activity_cli:main"
 
 [project.optional-dependencies]
 # Run a GGUF model in-process instead of through an Ollama server.
@@ -28,13 +28,13 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["rl_model"]
+packages = ["rl_personas"]
 
 [tool.hatch.build.targets.wheel.force-include]
-"docs/behavioral-contract.md" = "rl_model/BEHAVIORAL_CONTRACT.md"
-"docs/integration-guide.md" = "rl_model/INTEGRATION_GUIDE.md"
-"docs/activity-guide.md" = "rl_model/ACTIVITY_GUIDE.md"
-"docs/rl-behavior.schema.json" = "rl_model/RL_BEHAVIOR.schema.json"
+"docs/behavioral-contract.md" = "rl_personas/BEHAVIORAL_CONTRACT.md"
+"docs/integration-guide.md" = "rl_personas/INTEGRATION_GUIDE.md"
+"docs/activity-guide.md" = "rl_personas/ACTIVITY_GUIDE.md"
+"docs/rl-behavior.schema.json" = "rl_personas/RL_BEHAVIOR.schema.json"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -49,7 +49,7 @@ select = ["E", "F", "I", "B", "UP"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["rl_model", "tests", "examples"]
+files = ["rl_personas", "tests", "examples"]
 
 [[tool.mypy.overrides]]
 module = ["llama_cpp.*", "tokenizers.*", "safetensors.*", "numpy.*", "rl_search_model.*"]

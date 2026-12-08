@@ -5,10 +5,10 @@ from pathlib import Path
 
 from conftest import FakeBackend, make, msg
 
-from rl_model import Message, World
-from rl_model.knowledge import KnowledgeBase, Profile
-from rl_model.persona import analyse
-from rl_model.similarity import Lexical
+from rl_personas import Message, World
+from rl_personas.knowledge import KnowledgeBase, Profile
+from rl_personas.persona import analyse
+from rl_personas.similarity import Lexical
 
 
 def kb(world: World) -> KnowledgeBase:

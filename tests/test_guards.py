@@ -5,7 +5,7 @@ from datetime import UTC, datetime, timedelta, timezone
 
 import pytest
 
-from rl_model import (
+from rl_personas import (
     EventGuard,
     OutreachBudget,
     SemanticProposal,

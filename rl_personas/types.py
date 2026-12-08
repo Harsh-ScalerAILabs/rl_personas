@@ -1,4 +1,4 @@
-"""The rows an environment hands rl_model: who exists, where they talk, and what they have said."""
+"""The rows an environment hands rl_personas: who exists, where they talk, and what they have said."""
 
 from __future__ import annotations
 

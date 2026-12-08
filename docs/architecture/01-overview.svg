@@ -6,10 +6,10 @@
 <tspan x="55" y="87.0">Dynamic RL: teammates that answer back</tspan>
 </text>
 <text fill="#526277" font-size="22" font-family="Helvetica, Arial, sans-serif">
-<tspan x="55" y="129.0">Read this first. The agent acts in your chat app; rl_model supplies the other people.</tspan>
+<tspan x="55" y="129.0">Read this first. The agent acts in your chat app; rl_personas supplies the other people.</tspan>
 </text>
 <text fill="#237b61" font-size="17" font-family="Helvetica, Arial, sans-serif">
-<tspan x="55" y="168.0">CURRENT IMPLEMENTATION  /  rl_model 0.3.0</tspan>
+<tspan x="55" y="168.0">CURRENT IMPLEMENTATION  /  rl_personas 0.3.0</tspan>
 </text>
 <text fill="#172b4d" font-size="25" font-family="Helvetica, Arial, sans-serif">
 <tspan x="55" y="235.0">01  The conversation loop</tspan>
@@ -34,7 +34,7 @@
 </text>
 <rect x="845" y="265" width="320" height="200" rx="14" fill="#edf8f3" stroke="#237b61" stroke-width="2"/>
 <text fill="#237b61" font-size="24" font-family="Helvetica, Arial, sans-serif">
-<tspan x="867" y="309.0">rl_model · Responder</tspan>
+<tspan x="867" y="309.0">rl_personas · Responder</tspan>
 </text>
 <text fill="#172b4d" font-size="21" font-family="Helvetica, Arial, sans-serif">
 <tspan x="867" y="347.0">Chooses who answers,</tspan>

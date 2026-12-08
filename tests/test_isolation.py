@@ -8,8 +8,8 @@ from pathlib import Path
 import pytest
 from conftest import FakeBackend, make, msg
 
-from rl_model import Conversation, Message, World
-from rl_model.knowledge import world_stamp
+from rl_personas import Conversation, Message, World
+from rl_personas.knowledge import world_stamp
 
 
 def test_profiles_only_use_seed_even_after_live_persona_messages(world: World, tmp_path: Path) -> None:

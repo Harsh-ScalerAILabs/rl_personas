@@ -4,13 +4,13 @@ For the generalized activity engine introduced in 0.5, see
 [activity-guide.md](activity-guide.md). The chat pipeline described below remains
 available alongside it.
 
-`rl_model` turns a seeded chat environment into a workplace that answers back. The RL agent sends a message;
+`rl_personas` turns a seeded chat environment into a workplace that answers back. The RL agent sends a message;
 simulated teammates respond using their voice, visible memories and task rules. A local model is optional.
 Agent training, reward calculation and task grading belong to the surrounding RL environment.
 
 This guide describes **0.4.0**, including the implemented refactor. Open the
-[editable Excalidraw drawing](rl_model-redesigned.excalidraw) in Excalidraw using **Open**. The three frames cover
-the system, the reply flow and module/state ownership. The [original drawing](rl_model.excalidraw) is preserved.
+[editable Excalidraw drawing](rl_personas-redesigned.excalidraw) in Excalidraw using **Open**. The three frames cover
+the system, the reply flow and module/state ownership. The [original drawing](rl_personas.excalidraw) is preserved.
 Previously exported share links are snapshots and do not change when this local drawing is updated.
 
 ## The system
@@ -51,16 +51,16 @@ Its future covers generation and scheduling, not completed delivery.
 
 | Module | Job |
 | --- | --- |
-| [`engine.py`](../rl_model/engine.py) | Public `Responder` facade, initialization, profiles and episode coordination |
-| [`episode.py`](../rl_model/episode.py) | One task's script/seed, history, event IDs, reply counts, clarification state and cancellation |
-| [`router.py`](../rl_model/router.py), [`policy.py`](../rl_model/policy.py) | Select personas; produce `ReplyPlan` or silence |
-| [`context.py`](../rl_model/context.py) | Capture prompt and retrieval inputs into `ReplyContext` |
-| [`generation.py`](../rl_model/generation.py) | Cache lookup, model generation, retrieval fallback; return `GeneratedText` |
-| [`finish.py`](../rl_model/finish.py) | Voice cleanup and shared, repeatable output validation |
-| [`delivery.py`](../rl_model/delivery.py) | Executor, pending futures, timers and cancellation |
-| [`persona.py`](../rl_model/persona.py), [`knowledge.py`](../rl_model/knowledge.py), [`profiler.py`](../rl_model/profiler.py) | Voice, indexed recall and seed-only profiles |
-| [`cache.py`](../rl_model/cache.py) | In-memory or SQLite reply/profile artifacts |
-| [`types.py`](../rl_model/types.py), [`script.py`](../rl_model/script.py), [`backends.py`](../rl_model/backends.py) | Environment contracts, task configuration and model adapters |
+| [`engine.py`](../rl_personas/engine.py) | Public `Responder` facade, initialization, profiles and episode coordination |
+| [`episode.py`](../rl_personas/episode.py) | One task's script/seed, history, event IDs, reply counts, clarification state and cancellation |
+| [`router.py`](../rl_personas/router.py), [`policy.py`](../rl_personas/policy.py) | Select personas; produce `ReplyPlan` or silence |
+| [`context.py`](../rl_personas/context.py) | Capture prompt and retrieval inputs into `ReplyContext` |
+| [`generation.py`](../rl_personas/generation.py) | Cache lookup, model generation, retrieval fallback; return `GeneratedText` |
+| [`finish.py`](../rl_personas/finish.py) | Voice cleanup and shared, repeatable output validation |
+| [`delivery.py`](../rl_personas/delivery.py) | Executor, pending futures, timers and cancellation |
+| [`persona.py`](../rl_personas/persona.py), [`knowledge.py`](../rl_personas/knowledge.py), [`profiler.py`](../rl_personas/profiler.py) | Voice, indexed recall and seed-only profiles |
+| [`cache.py`](../rl_personas/cache.py) | In-memory or SQLite reply/profile artifacts |
+| [`types.py`](../rl_personas/types.py), [`script.py`](../rl_personas/script.py), [`backends.py`](../rl_personas/backends.py) | Environment contracts, task configuration and model adapters |
 
 The modules remain one Python library inside the environment process. The public API and adapter pattern are
 unchanged. `ReplyPlan`, `ReplyContext`, `GeneratedText` and `EpisodeState` are internal implementation types.

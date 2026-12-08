@@ -7,7 +7,7 @@ from typing import Any
 import pytest
 from conftest import FakeBackend, make, msg
 
-from rl_model import Message, Reply, Script, World
+from rl_personas import Message, Reply, Script, World
 
 
 class BlockingBackend(FakeBackend):

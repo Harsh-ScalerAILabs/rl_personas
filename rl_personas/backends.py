@@ -171,7 +171,7 @@ class OpenAICompatibleBackend(_StructuredCompletion):
 
 
 class LlamaCppBackend(_StructuredCompletion):
-    """A GGUF file run in-process (`pip install rl-model[llamacpp]`): no server, nothing else to install."""
+    """A GGUF file run in-process (`pip install rl-personas[llamacpp]`): no server, nothing else to install."""
 
     def __init__(self, model_path: str, n_ctx: int = 4096, n_gpu_layers: int = -1):
         self.model_path, self.n_ctx, self.n_gpu_layers = model_path, n_ctx, n_gpu_layers

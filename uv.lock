@@ -732,8 +732,8 @@ wheels = [
 ]
 
 [[package]]
-name = "rl-model"
-version = "0.5.0"
+name = "rl-personas"
+version = "0.6.0"
 source = { editable = "." }
 
 [package.optional-dependencies]

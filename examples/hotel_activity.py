@@ -1,7 +1,7 @@
 """Executable SQLite hotel adapter, using real transactional service handlers.
 
 python -m examples.hotel_activity --demo
-RL_HOTEL_DB=/tmp/hotel.db python -m rl_model.activity_cli sync \
+RL_HOTEL_DB=/tmp/hotel.db python -m rl_personas.activity_cli sync \
     --adapter examples.hotel_activity:create_adapter --manifest examples/hotel/RL_BEHAVIOR.md
 
 The demo planner is explicitly scripted. Use activity_cli run with a local model
@@ -19,10 +19,10 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
-from rl_model.action_schema import ContractError, validate
-from rl_model.activity import ActionResult, ActivityEngine, Decision, Opportunity, Snapshot
-from rl_model.capabilities import Behavior, Binding, Capability, discover, sync
-from rl_model.conformance import check_activity_execution
+from rl_personas.action_schema import ContractError, validate
+from rl_personas.activity import ActionResult, ActivityEngine, Decision, Opportunity, Snapshot
+from rl_personas.capabilities import Behavior, Binding, Capability, discover, sync
+from rl_personas.conformance import check_activity_execution
 
 
 def object_schema(properties: dict[str, Any]) -> dict[str, Any]:

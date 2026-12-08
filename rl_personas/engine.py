@@ -27,7 +27,7 @@ from .script import EMPTY, Script
 from .similarity import Similarity, default_similarity
 from .types import Conversation, Message, Person, Reply, World
 
-log = logging.getLogger("rl_model")
+log = logging.getLogger("rl_personas")
 
 HistoryFn = Callable[[str, str | None, int], list[Message]]  # (conversation, thread, limit) -> oldest first
 PostFn = Callable[[Reply], Message | None]
@@ -158,7 +158,7 @@ class Responder:
         candidate: Backend | None = OllamaBackend() if spec == "auto" else spec
         if candidate is not None and not candidate.available():
             log.warning(
-                "rl_model: %s is not available; personas reply from their past messages. "
+                "rl_personas: %s is not available; personas reply from their past messages. "
                 "Start it (e.g. `ollama serve` and `ollama pull qwen2.5:3b`) and call refresh_backend().",
                 candidate.name,
             )
@@ -217,7 +217,7 @@ class Responder:
                     backend, self.knowledge, self._people[pid], organization=organization, seed=profile_seed
                 )
             except BackendError as error:
-                log.warning("rl_model: could not profile %s (%s); using the data-only profile", pid, error)
+                log.warning("rl_personas: could not profile %s (%s); using the data-only profile", pid, error)
                 return None
             with self._lock:
                 if self._closed or self._backend is not backend:

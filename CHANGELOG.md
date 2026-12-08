@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 — 2026-12-07
+
+- **Renamed the project from `rl_model` to `rl_personas`.** The import package is now `rl_personas`, the distribution is `rl-personas`, the wheel is `rl_personas-0.6.0-py3-none-any.whl`, and bundled docs live under `rl_personas/`. Replace `from rl_model import ...` with `from rl_personas import ...` and update vendored wheel paths and lockfiles in each environment.
+- The logger and worker-thread prefix are now `rl_personas`; update any logging configuration that targeted `rl_model`.
+- No behavior, API or cache-format changes: existing reply/profile caches and activity journals remain valid. The `rl-activity` command is unchanged.
+- Rewrote the README as the complete reference for architecture, integration, configuration and infrastructure, and required that architecture or infrastructure changes update it.
+
 ## 0.5.0 — 2026-12-04
 
 - Added the domain-independent `ActivityEngine`, `ModelPlanner`, durable SQLite journal, seeded scheduling, quotas, cooldowns, lifecycle generations, reset and receipt recovery.
