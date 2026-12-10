@@ -52,8 +52,9 @@ class Responder:
         script: Script | None = None,
         seed: int = 0,
         time_scale: float = 1.0,
-        history_limit: int = 20,
-        temperature: float = 0.0,
+        history_limit: int = 10,
+        temperature: float = 0.6,
+        candidates: int = 3,
         max_tokens: int = 160,
         respond_to_personas: bool = False,
         similarity: Similarity | None = None,
@@ -71,6 +72,7 @@ class Responder:
         self.time_scale = time_scale
         self.history_limit = history_limit
         self.temperature = temperature
+        self.candidates = candidates  # completions per reply; the best one is kept (1 when temperature is 0)
         self.max_tokens = max_tokens
         self.respond_to_personas = respond_to_personas
         self._similarity = similarity
@@ -365,9 +367,10 @@ class Responder:
                 self._world.organization if self._world else "",
                 self.agent_ids,
                 self.memory_count,
+                self.similarity,
             )
             stamp, seed = self._stamp or "", episode.seed
-            temperature, max_tokens = self.temperature, self.max_tokens
+            temperature, max_tokens, candidates = self.temperature, self.max_tokens, self.candidates
         result = generate(
             context,
             backend=backend,
@@ -377,6 +380,7 @@ class Responder:
             seed=seed,
             temperature=temperature,
             max_tokens=max_tokens,
+            candidates=candidates,
         )
         with self._lock:
             if not self._current(episode):

@@ -1,5 +1,33 @@
 # Changelog
 
+## Unreleased
+
+Reply quality. Three `Responder` defaults changed: `temperature` 0.0 → 0.6, `history_limit` 20 → 10, and the new
+`candidates` option defaults to 3 (up to four model calls per uncached reply; pass `candidates=1` for one).
+Pass the old values to keep the old behavior.
+
+- Past exchanges are conversation examples: the 2–3 seeded (message, reply) pairs most like the incoming message
+  are inserted as user/assistant turns before the final user message, closest match last, ties to the earlier
+  pair. Greetings and unrelated pairs get none. The voice-sample list is cut to three when examples are present.
+- Sampling at temperature 0.6 with the seed still derived from `(episode seed, message id, persona)`.
+- The transcript labels the persona's own messages `You (name):`; that label is stripped from model output.
+- Best-of-N: `candidates` seeded completions are scored in pure Python (usual length, asked facts stated,
+  overlap with the persona's last five replies, redaction to the refusal) and the best is kept; ties go to the
+  lower index. Only the chosen text is cached.
+- A reply missing an asked fact gets one retry whose system prompt ends `Your reply must include exactly: …`.
+  The append by `ensure_facts` remains the last resort.
+- System prompt reordered: identity and location, hard rules, bio/profile/memories/experts, style, voice
+  examples, then the facts to state and `never_share` last. `GROUNDING_RULES` is shorter (896 → 750 characters)
+  with every rule kept; custom prompts that embed it pick up the new wording.
+- `KnowledgeBase.recall` re-orders the top 30 visible BM25 hits by an equal mix of BM25 and meaning when the
+  similarity is `Semantic`. Visibility is applied before re-ordering.
+- The no-model fallback builds its greeting and generic lines from the persona's style: their opener, casing,
+  exclamation habit and emoji. The greeting reply is no longer one shared string.
+- `CACHE_VERSION` is 4: replies cached by 0.6.0 are ignored (not deleted) and regenerated.
+- Added `examples/eval_replies.py`, a reply-quality harness with a JSON report and optional `--judge` model.
+- README recommends `qwen2.5:3b` for CI and `qwen2.5:7b-instruct`, `qwen3:8b` or `llama3.1:8b` for natural
+  conversation.
+
 ## 0.6.0 — 2026-12-07
 
 - **Renamed the project from `rl_model` to `rl_personas`.** The import package is now `rl_personas`, the distribution is `rl-personas`, the wheel is `rl_personas-0.6.0-py3-none-any.whl`, and bundled docs live under `rl_personas/`. Replace `from rl_model import ...` with `from rl_personas import ...` and update vendored wheel paths and lockfiles in each environment.

@@ -77,6 +77,7 @@ def world() -> World:
 
 
 def make(world: World, backend: Any = None, script: dict[str, Any] | None = None, **kw: Any) -> Responder:
+    kw.setdefault("candidates", 1)  # one model call per reply, so tests can count calls; best-of-N has its own tests
     return Responder(
         world,
         agent_ids={AGENT},

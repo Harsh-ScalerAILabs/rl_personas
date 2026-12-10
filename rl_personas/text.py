@@ -8,6 +8,7 @@ import re
 WORD = re.compile(r"[A-Za-z0-9][A-Za-z0-9'_\-]*")
 EMOJI = re.compile("[\U0001f300-\U0001faff☀-➿⭐✅]|:[a-z0-9_+\\-]+:")
 SPACE = re.compile(r"\s+")
+GREETING = re.compile(r"(?:hi|hey|hello|hiya)(?:\s+[\w'-]+){0,2}[.!?\s]*", re.I)
 
 STOPWORDS = frozenset(
     """
@@ -38,6 +39,11 @@ def stem(word: str) -> str:
 def terms(text: str) -> list[str]:
     """Content words, stemmed: what a message is about."""
     return [stem(w) for w in words(text) if w.lower() not in STOPWORDS and not w.isdigit() and len(w) > 1]
+
+
+def is_greeting(text: str) -> bool:
+    """Bare small talk ("hi", "hello sarah"): it has no topic, so nothing from history is evidence for an answer."""
+    return GREETING.fullmatch(text.strip()) is not None
 
 
 def normalize(text: str) -> str:

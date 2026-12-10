@@ -58,7 +58,8 @@ their own past messages.
 | Offline by default (loopback-only model and bridge URLs) | A guarantee about third-party runtimes' own network behavior |
 
 Quality comes from three inputs: realistic seed data, task scripts for every graded fact, and the size of the
-local model you run (`qwen2.5:3b` by default; `7b`/`14b` read more naturally).
+local model you run (`qwen2.5:3b` by default and in CI; `qwen2.5:7b-instruct`, `qwen3:8b` or `llama3.1:8b` for
+natural conversation). See [Local model setup](#local-model-setup).
 
 ---
 
@@ -107,13 +108,20 @@ agent message
                · channel → only a question about someone's work or a scripted fact
                (membership is enforced: people cannot answer or recall where they are not members)
   ─▶ policy    task rules first: silent, only_if_asked, out-of-office, clarify-once, max_replies, delay, thread
-  ─▶ context   persona profile + voice samples + scripted facts + recent history + 6 recalled memories
-               + "who would know" expert suggestions
+  ─▶ context   persona profile + voice samples + scripted facts + recent history (the persona's own lines
+               marked "You (name):") + 6 recalled memories + "who would know" expert suggestions
+               + the 2–3 past exchanges most like this message, as user/assistant example turns
   ─▶ cache     exactly this conversation seen before? replay the validated reply (repeatable episodes)
-  ─▶ model     local backend, temperature 0, seed derived from (episode seed, message id, persona)
-  ─▶ fallback  no model / model error / blank output → the persona's closest past answer
+  ─▶ model     local backend, temperature 0.6, seed derived from (episode seed, message id, persona);
+               3 candidates (seed, seed+1, seed+2), scored in pure Python: usual length, asked facts stated,
+               no echo of the persona's last 5 replies, no stray secret; the best one is kept
+               · an asked fact still missing → one retry whose system prompt ends
+                 "Your reply must include exactly: <values>"
+  ─▶ fallback  no model / model error / blank output → the persona's closest past answer, or a greeting /
+               request for detail built from their own opener, casing, punctuation and emoji
   ─▶ finish    clean and restyle model/retrieval text into the person's voice; validate every source:
-               required facts appear verbatim, configured secrets are refused
+               required facts appear verbatim (appended only if the retry also left them out),
+               configured secrets are refused
   ─▶ Reply(persona_id, conversation_id, thread_id, text, delay_s, in_reply_to, source)
   ─▶ delivery  respond_later: typing() a few seconds early, post() after delay_s, only if the episode is current
 ```
@@ -145,10 +153,10 @@ document; input schema supported; synchronized contract hash matches; adapter ve
 | | [`episode.py`](rl_personas/episode.py) | Per-episode script/seed, live history, dedupe, counters, cancellation |
 | | [`router.py`](rl_personas/router.py) | Selects which personas answer a message |
 | | [`policy.py`](rl_personas/policy.py) | Task-rule plan (`ReplyPlan`) and `choose_outcome` |
-| | [`context.py`](rl_personas/context.py) | Captures permitted prompt and retrieval inputs |
+| | [`context.py`](rl_personas/context.py) | Captures permitted prompt and retrieval inputs; picks past exchanges as conversation examples |
 | | [`prompt.py`](rl_personas/prompt.py) | Prompt assembly and `GROUNDING_RULES` |
-| | [`generation.py`](rl_personas/generation.py) | Cache → model → retrieval sequence |
-| | [`fallback.py`](rl_personas/fallback.py) | Retrieval answers from a persona's past messages |
+| | [`generation.py`](rl_personas/generation.py) | Cache → model (best of N candidates, one fact retry) → retrieval sequence |
+| | [`fallback.py`](rl_personas/fallback.py) | Retrieval answers from a persona's past messages; greeting and generic lines in the persona's voice |
 | | [`finish.py`](rl_personas/finish.py) | Voice cleanup and shared output validation |
 | | [`delivery.py`](rl_personas/delivery.py) | Thread pool, timers, typing/post callbacks |
 | | [`script.py`](rl_personas/script.py) | Task scripts: `Script`, `Role`, `Fact`, `OutOfOffice` |
@@ -224,9 +232,12 @@ run the live model checks.
 | Model | RAM | Reply time (Apple M-series) | Use |
 |---|---|---|---|
 | none | — | ~1 ms | CI, machines without a model (retrieval and scripts only) |
-| `qwen2.5:3b` | ~3 GB | ~1 s | Default; fine on CPU in Docker |
-| `qwen2.5:7b` | ~6 GB | 1–3 s | More natural replies |
+| `qwen2.5:3b` | ~3 GB | ~1 s | Default and CI; fine on CPU in Docker |
+| `qwen2.5:7b-instruct`, `qwen3:8b`, `llama3.1:8b` | ~6 GB | 1–3 s | Natural conversation |
 | `qwen2.5:14b` | ~10 GB | 2–5 s | Best voice on a 24 GB Mac |
+
+Reply time is per model call. With the default `candidates=3` an uncached reply makes three calls (four when
+a scripted fact needs the retry); cached replies make none. Set `candidates=1` where latency matters more.
 
 ---
 
@@ -289,6 +300,9 @@ OpenAICompatibleBackend("qwen2.5-3b", "http://127.0.0.1:8080")  # llama-server, 
 `Responder(backend="auto")` (the default) uses Ollama when it is reachable. Without a model the responder logs a
 warning and personas answer from their past messages; this is a limited fallback, **not** equivalent to
 open-ended conversation. After starting a model, call `responder.refresh_backend()`.
+
+**Recommended models.** CI: `qwen2.5:3b`. For natural conversation: `qwen2.5:7b-instruct`, `qwen3:8b`
+(`finish.py` already strips its `<think>` blocks) or `llama3.1:8b`, e.g. `OllamaBackend("qwen2.5:7b-instruct")`.
 
 A backend's `name` (e.g. `ollama:qwen2.5:3b`) is part of every cache key, so one model never replays another's
 replies. Custom backends implement the `Backend` protocol and may add `complete_structured(...)` for
@@ -376,8 +390,9 @@ Reset your own database separately.
 | `script` | empty | Initial task `Script` |
 | `seed` | `0` | Episode seed for model sampling and stochastic choices |
 | `time_scale` | `1.0` | Multiplies delays; `0` posts instantly (tests, fast rollouts) |
-| `history_limit` | `20` | Recent messages put in the prompt |
-| `temperature` | `0.0` | Model temperature |
+| `history_limit` | `10` | Recent messages put in the prompt |
+| `temperature` | `0.6` | Model temperature; sampling stays repeatable because every call is seeded |
+| `candidates` | `3` | Completions generated per reply (seeds `model_seed + index`); the best-scoring one is kept. One call when `temperature` is `0` |
 | `max_tokens` | `160` | Model output limit per reply |
 | `respond_to_personas` | `False` | Whether personas answer messages written by other personas |
 | `similarity` | lexical | A `Similarity`; semantic if the optional extra is installed |
@@ -428,7 +443,8 @@ Each persona builds knowledge from the seed and keeps learning from what is said
 
 | Layer | Built from | Used for |
 |---|---|---|
-| **Memory** | Every message they wrote or could see (their DMs/groups, channels they belong to) | Recall at reply time: the most relevant memories go into the prompt |
+| **Memory** | Every message they wrote or could see (their DMs/groups, channels they belong to) | Recall at reply time: the most relevant memories go into the prompt. BM25 finds them; with the `semantic` extra the top 30 visible hits are re-ordered by an equal mix of BM25 and meaning |
+| **Past exchanges** | (message, their reply) pairs from the seed | The 2–3 most like the new message are shown to the model as user/assistant turns, closest last; voice only, never evidence |
 | **Knowledge boundaries** | Conversation membership | Meera cannot recall #eng if she is not in #eng: information asymmetry for hard tasks |
 | **Statements** | Their own messages with dates, owners, numbers, statuses, decisions | Profile facts |
 | **Collaborators** | Who answers whom | Relationships |
@@ -493,10 +509,15 @@ cache key.
 
 ## Repeatability and caching
 
-- Temperature 0 and a model seed derived from `(seed, message id, persona)`.
-- Model replies are cached by world fingerprint, prompt, role/style, backend name, model seed, temperature, token
-  limit and cache version. A matching rerun replays with `source="cache"`, and cached text is validated again.
-  Script and retrieval outputs are never cached.
+- Temperature 0.6 with a model seed derived from `(seed, message id, persona)`: candidate `i` uses
+  `model_seed + i` and the fact retry uses the next seed, so the same episode samples the same text.
+- Candidates are scored without a model (length against the persona's median, asked facts present, word overlap
+  with their last 5 replies in the conversation, redaction to the refusal unless most candidates contained the
+  secret); ties go to the lower index.
+- Model replies are cached by world fingerprint, prompt (including the example turns), role/style, backend name,
+  model seed, temperature, token limit, candidate count and cache version (`CACHE_VERSION = 4`). Only the chosen
+  text is stored. A matching rerun replays with `source="cache"`, and cached text is validated again.
+  Script and retrieval outputs are never cached. Caches written by 0.6.0 are ignored, not deleted.
 - `stamp=` adds a namespace; it does not bypass dataset fingerprinting. Custom backend names should identify the
   model revision. Uncached generation is not guaranteed identical across model/runtime versions.
 - Delays come from each person's real reply gaps with stable jitter.
@@ -698,6 +719,7 @@ They use plain assertions; do not run them under `python -O`. Details: [docs/int
 | Example | Run | Shows |
 |---|---|---|
 | [`examples/slack_demo.py`](examples/slack_demo.py) | `uv run python examples/slack_demo.py` (`--offline` without a model) | Complete chat adapter over a local SQLite Slack-like app |
+| [`examples/eval_replies.py`](examples/eval_replies.py) | `uv run python examples/eval_replies.py --out report.json` (`--offline`, `--model M`, `--judge M`, `--compare A B`) | Reply-quality report on a seeded chat world: 50 prompts, per-persona length gap, style match, distinct-2, fact rate, secret leaks, fallback rate, optional judge scores |
 | [`examples/hotel_activity.py`](examples/hotel_activity.py) | `uv run python -m examples.hotel_activity --demo` | Booking, cancellation and review through real service handlers (scripted planner) |
 | [`examples/hotel/RL_BEHAVIOR.md`](examples/hotel/RL_BEHAVIOR.md) | — | A complete behavior contract |
 | [`examples/verify_activity_model.py`](examples/verify_activity_model.py) | `uv run python -m examples.verify_activity_model --model-url http://127.0.0.1:8080 --model MODEL` | Live-inference gate: four real model decisions, checked against persisted records |
@@ -711,7 +733,7 @@ rl_personas/
 ├── rl_personas/            # the library (see Module map)
 ├── tests/                  # pytest suite: routing, persona, knowledge, responder, lifecycle,
 │                           #   isolation, guards, conformance, activity, activity bridge
-├── examples/               # slack_demo, hotel_activity, verify_activity_model, hotel/RL_BEHAVIOR.md
+├── examples/               # slack_demo, eval_replies, hotel_activity, verify_activity_model, hotel/RL_BEHAVIOR.md
 ├── docs/
 │   ├── architecture.md     # diagrams and module/state ownership (+ architecture/*.svg)
 │   ├── activity-guide.md   # activity engine, CLI, adapters, bridge
@@ -737,6 +759,7 @@ uv run ruff check rl_personas tests examples
 uv run ruff format --check .
 uv run mypy                               # strict
 uv run python examples/slack_demo.py --offline   # deterministic smoke demo, no model needed
+uv run python examples/eval_replies.py --out before.json   # reply-quality report; rerun after a change and --compare
 ```
 
 Release process:

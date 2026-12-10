@@ -22,7 +22,7 @@ from dataclasses import asdict, dataclass
 from typing import Any
 
 from .persona import Persona
-from .similarity import Lexical, Similarity
+from .similarity import Lexical, Semantic, Similarity
 from .text import terms
 from .types import Message, World
 
@@ -36,6 +36,8 @@ MAX_STATEMENTS = 40
 MAX_COLLABORATORS = 6
 REPLY_WINDOW_S = 3600.0
 K1, B = 1.2, 0.75  # BM25
+RERANK_POOL = 30  # BM25 hits re-ordered by meaning when a semantic model is installed
+RERANK_BM25_WEIGHT = 0.5
 
 
 @dataclass(frozen=True, slots=True)
@@ -147,10 +149,15 @@ class KnowledgeBase:
         return conversation is not None and conversation.kind == "channel"
 
     def recall(self, person_id: str, query: str, *, k: int = 6, exclude: Collection[str] = ()) -> list[Message]:
-        """The k messages this person saw or wrote that best match `query`, best first."""
+        """The k messages this person saw or wrote that best match `query`, best first.
+
+        BM25 finds the candidates. With a `Semantic` similarity, the best `RERANK_POOL` visible ones are then
+        re-ordered by an equal mix of their normalized BM25 score and how close they are in meaning.
+        """
         wanted = set(terms(query))
         if not wanted or k <= 0:
             return []
+        rerank = isinstance(self._similarity, Semantic)
         with self._lock:
             n = len(self._docs)
             average = self._total_len / max(1, n)
@@ -165,15 +172,26 @@ class KnowledgeBase:
                     length = sum(self._doc_terms[index].values())
                     scores[index] += idf * tf * (K1 + 1) / (tf + K1 * (1 - B + B * length / average))
             ranked = sorted(scores.items(), key=lambda s: (-s[1], -s[0]))
-            out: list[Message] = []
-            for index, _ in ranked:
+            # Visibility is decided here, before any re-ordering: a message the person could not see is never a
+            # candidate, whatever its meaning score would have been.
+            pool: list[tuple[int, float, Message]] = []
+            for index, bm25 in ranked:
                 message = self._docs[index]
                 if message.id in exclude or not self.can_see(person_id, message.conversation_id):
                     continue
-                out.append(message)
-                if len(out) == k:
+                pool.append((index, bm25, message))
+                if len(pool) == (RERANK_POOL if rerank else k):
                     break
-            return out
+        if not rerank or len(pool) < 2:
+            return [message for _, _, message in pool[:k]]
+        top = max(bm25 for _, bm25, _ in pool) or 1.0
+        meaning = self._similarity.scores(query, [message.text for _, _, message in pool])
+        mixed = [
+            (RERANK_BM25_WEIGHT * bm25 / top + (1 - RERANK_BM25_WEIGHT) * min(1.0, max(0.0, close)), index, message)
+            for (index, bm25, message), close in zip(pool, meaning, strict=True)
+        ]
+        mixed.sort(key=lambda m: (-m[0], -m[1]))
+        return [message for _, _, message in mixed[:k]]
 
     def own_messages(self, person_id: str, *, seed_only: bool = False) -> list[Message]:
         with self._lock:
