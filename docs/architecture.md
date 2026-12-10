@@ -32,8 +32,11 @@ profiles ahead of time. Both model and heuristic profiles use seed messages only
 1. Observe the message and claim its ID once per episode. Non-agent authors normally stop after observation.
 2. Route to a DM participant, mentioned person, thread author or relevant teammate. Respect membership and silence.
 3. Apply task rules: limits, away notices, clarification, pending facts, thread placement and response delay.
-4. Capture history, profile, permitted memories and expert suggestions into a reply context.
-5. Use a validated cache hit, local model, or retrieval fallback. Blank model output also uses retrieval.
+4. Capture history (the persona's own lines marked `You (name):`), profile, permitted memories, expert
+   suggestions and the 2–3 past exchanges most like the message (as example turns) into a reply context.
+5. Use a validated cache hit, local model, or retrieval fallback. The model writes `candidates` seeded
+   completions; a pure-Python score keeps the best, and one retry runs if it left an asked fact out.
+   Blank model output also uses retrieval.
 6. Validate the output, return or schedule it, and check the episode again before posting.
 
 A clarification deliberately defers its requested facts until the next answer. Direct script text is validated
@@ -55,7 +58,7 @@ Its future covers generation and scheduling, not completed delivery.
 | [`episode.py`](../rl_personas/episode.py) | One task's script/seed, history, event IDs, reply counts, clarification state and cancellation |
 | [`router.py`](../rl_personas/router.py), [`policy.py`](../rl_personas/policy.py) | Select personas; produce `ReplyPlan` or silence |
 | [`context.py`](../rl_personas/context.py) | Capture prompt and retrieval inputs into `ReplyContext` |
-| [`generation.py`](../rl_personas/generation.py) | Cache lookup, model generation, retrieval fallback; return `GeneratedText` |
+| [`generation.py`](../rl_personas/generation.py) | Cache lookup, best-of-N model generation with one fact retry, retrieval fallback; return `GeneratedText` |
 | [`finish.py`](../rl_personas/finish.py) | Voice cleanup and shared, repeatable output validation |
 | [`delivery.py`](../rl_personas/delivery.py) | Executor, pending futures, timers and cancellation |
 | [`persona.py`](../rl_personas/persona.py), [`knowledge.py`](../rl_personas/knowledge.py), [`profiler.py`](../rl_personas/profiler.py) | Voice, indexed recall and seed-only profiles |
@@ -97,7 +100,7 @@ World fingerprints include all people, conversations, messages, membership, time
 profile schema version; profiling randomness derives from the world, not the current episode.
 
 Reply keys include the complete prompt, world identity, role/style, required facts, model seed, temperature,
-token limit and cache version. Scripted/retrieval outputs are not written to the reply cache. Backend names must
+token limit, candidate count and cache version. Only the chosen candidate is stored. Scripted/retrieval outputs are not written to the reply cache. Backend names must
 identify meaningful model/configuration revisions. Cached text is repeatable; uncached inference may differ
 across runtime/model versions. Old-format cache rows are ignored without deleting them.
 

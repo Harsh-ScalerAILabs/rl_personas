@@ -11,15 +11,29 @@ from .text import EMOJI, words
 
 THINK = re.compile(r"<think>.*?</think>", re.S | re.I)
 AI_SENTENCE = re.compile(r"[^.!?\n]*\bas an ai\b[^.!?\n]*[.!?]?", re.I)
-SPEAKER = re.compile(r"^\s*([A-Z][\w .'\-]{0,40}):\s", re.M)
+SPEAKER = re.compile(r"^\s*([A-Z][\w .'()\-]{0,40}):\s", re.M)
 SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
 REFUSAL = "sorry, I can't share that over chat"
 
 
 def finish(raw: str, persona: Persona, role: Role, asked: Sequence[Fact]) -> str:
+    return validate(voice(raw, persona, role), persona, role, asked)
+
+
+def voice(raw: str, persona: Persona, role: Role) -> str:
+    """Model or retrieval text as the persona would type it, before the script is enforced on it."""
     text = clean(raw, persona.person.name)
     text = restyle(text, persona.style, keep=[f.value for f in role.knows])
-    return validate(punctuate(text, persona.style), persona, role, asked)
+    return punctuate(text, persona.style)
+
+
+def has_facts(text: str, asked: Sequence[Fact]) -> bool:
+    return all(f.value in text for f in asked)
+
+
+def leaks(text: str, never_share: Sequence[str]) -> bool:
+    lowered = text.lower()
+    return any(secret.lower() in lowered for secret in never_share if secret)
 
 
 def validate(text: str, persona: Persona, role: Role, asked: Sequence[Fact]) -> str:
@@ -44,7 +58,8 @@ def punctuate(text: str, style: Style) -> str:
 
 def clean(raw: str, name: str) -> str:
     text = THINK.sub("", raw).strip()
-    text = re.sub(rf"^\s*{re.escape(name)}\s*:\s*", "", text)  # "Priya: sure" -> "sure"
+    who = re.escape(name)  # "Priya: sure" and the transcript's "You (Priya): sure" -> "sure"
+    text = re.sub(rf"^\s*(?:You\s*\(\s*{who}\s*\)|{who}|You)\s*:\s*", "", text)
     later = [m for m in SPEAKER.finditer(text) if m.start() > 0]
     if later:  # the model wrote the next speaker's line too
         text = text[: later[0].start()]
@@ -84,8 +99,7 @@ def ensure_facts(text: str, asked: Sequence[Fact], style: Style) -> str:
 
 def redact(text: str, never_share: Sequence[str], style: Style) -> str:
     """A persona never posts its secrets, whatever the model wrote."""
-    lowered = text.lower()
-    if any(secret.lower() in lowered for secret in never_share if secret):
+    if leaks(text, never_share):
         return REFUSAL if style.lowercase < 0.7 else REFUSAL.lower()
     return text
 

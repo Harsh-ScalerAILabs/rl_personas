@@ -168,8 +168,9 @@ def test_history_reaches_the_prompt(world: World) -> None:
     responder.on_message(msg("first question about the migration", "D1", "a"))
     responder.observe(Message("r1", "D1", "U1", "migration is fine", 1_800_000_001))
     responder.on_message(msg("and the deploy?", "D1", "b"))
-    transcript = backend.calls[1][1]["content"]
-    assert "first question about the migration" in transcript and "Priya Shah: migration is fine" in transcript
+    transcript = backend.calls[1][-1]["content"]  # the last turn; past exchanges may sit before it
+    assert "Alex Agent: first question about the migration" in transcript
+    assert "You (Priya Shah): migration is fine" in transcript  # her own line is marked
 
 
 def test_respond_later_posts_after_the_delay(world: World) -> None:

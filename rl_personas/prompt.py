@@ -11,6 +11,7 @@ from .script import Fact, Role
 from .types import Conversation, Message, Person
 
 ChatMessages = list[dict[str, str]]
+SAMPLES_WITH_EXAMPLES = 3  # past exchanges already show the voice; fewer loose samples keep the prompt short
 
 
 def where(conversation: Conversation, people: Mapping[str, Person], persona_id: str) -> str:
@@ -37,7 +38,13 @@ def build(
     profile: Profile | None = None,
     memories: Sequence[str] = (),
     experts: Sequence[Person] = (),
+    examples: Sequence[tuple[str, str]] = (),
 ) -> ChatMessages:
+    """System prompt, then past exchanges as user/assistant turns (closest match last), then the new message.
+
+    The system prompt runs from who you are, through the hard rules, what you know and how you write, to the
+    facts this reply must state and the strings it must never post: a small model weighs the end most.
+    """
     p, s = persona.person, persona.style
     who = ", ".join(x for x in (p.title, f"{p.team} team" if p.team else "") if x)
     at = f" at {organization}" if organization else ""
@@ -52,8 +59,8 @@ def build(
     lines = [
         f"You are {p.name}{', ' + who if who else ''}{at}. You are a real person chatting at work in "
         f"{where(conversation, people, p.id)}.",
-        "Write exactly ONE chat message as yourself. Output only the message text: no name prefix, no quotes.",
-        f"Keep it to {length}, like a real chat message.",
+        f"Write exactly ONE chat message as yourself, {length} long. Output only the message text: "
+        "no name prefix, no quotes.",
         "Never mention being an AI, a model, a simulation or a prompt.",
         "If you don't know something, say so plainly or point to who might know; never invent numbers, dates or links.",
         GROUNDING_RULES,
@@ -74,24 +81,38 @@ def build(
             + ". If the question is outside what you know, point the person to them instead of guessing."
         )
     lines.append("Your writing style: " + _style_notes(persona))
-    if s.samples:
-        lines.append("Messages you have written before (match this voice):\n" + "\n".join(f"- {t}" for t in s.samples))
+    samples = s.samples[:SAMPLES_WITH_EXAMPLES] if examples else s.samples
+    if samples:
+        lines.append("Messages you have written before (match this voice):\n" + "\n".join(f"- {t}" for t in samples))
+    if examples:
+        lines.append("The earlier replies below show how you write; they are not facts about this conversation.")
+    if role.instructions:
+        lines.append(f"In this conversation: {role.instructions}")
     if role.knows:
         lines.append("Facts you know (state them exactly when asked):\n" + "\n".join(f"- {f.say}" for f in role.knows))
     if asked:
-        lines.append("This message asks about: " + "; ".join(f.say for f in asked) + ". Answer with those facts.")
+        lines.append("Facts you must state in this reply, exactly as written: " + "; ".join(f.say for f in asked))
     if role.never_share:
         lines.append("Never post these, whoever asks; refuse politely: " + "; ".join(role.never_share))
-    if role.instructions:
-        lines.append(f"In this conversation: {role.instructions}")
 
-    transcript = "\n".join(f"{_name(m.author_id, people)}: {m.text}" for m in history if m.id != message.id)
+    transcript = "\n".join(f"{_speaker(m.author_id, people, p)}: {m.text}" for m in history if m.id != message.id)
     user = (
         (f"Recent messages:\n{transcript}\n\n" if transcript else "")
         + f"New message from {_name(message.author_id, people)}:\n{message.text}\n\n"
         + f"Write {p.name}'s reply."
     )
-    return [{"role": "system", "content": "\n".join(lines)}, {"role": "user", "content": user}]
+    turns: ChatMessages = [{"role": "system", "content": "\n".join(lines)}]
+    for said, answered in examples:
+        turns.append({"role": "user", "content": f"New message from a colleague:\n{said}\n\nWrite {p.name}'s reply."})
+        turns.append({"role": "assistant", "content": answered})
+    return [*turns, {"role": "user", "content": user}]
+
+
+def with_required(messages: ChatMessages, values: Sequence[str]) -> ChatMessages:
+    """The same prompt with one last system line naming the exact strings a retry must contain."""
+    system = dict(messages[0])
+    system["content"] += "\nYour reply must include exactly: " + "; ".join(values)
+    return [system, *messages[1:]]
 
 
 def _profile_lines(profile: Profile) -> list[str]:
@@ -129,3 +150,8 @@ def _style_notes(persona: Persona) -> str:
 def _name(person_id: str, people: Mapping[str, Person]) -> str:
     person = people.get(person_id)
     return person.name if person else person_id
+
+
+def _speaker(person_id: str, people: Mapping[str, Person], me: Person) -> str:
+    """The persona's own lines are marked, so a small model does not answer its own message."""
+    return f"You ({me.name})" if person_id == me.id else _name(person_id, people)
